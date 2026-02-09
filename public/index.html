@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Commit Analytics</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div>
+        <h1>AI Commit Analytics</h1>
+        <p class="subtitle">按人员 / 项目 / 团队统计 AI 提交与使用深度</p>
+      </div>
+    </header>
+
+    <section class="controls">
+      <div class="control-row">
+        <label>
+          最近天数
+          <input id="daysInput" type="number" min="1" value="30" />
+        </label>
+        <label>
+          起始日期
+          <input id="sinceInput" type="date" />
+        </label>
+        <label>
+          结束日期
+          <input id="untilInput" type="date" />
+        </label>
+        <button id="refreshBtn" class="btn primary">刷新</button>
+      </div>
+      <div class="control-row">
+        <label>
+          视角
+          <select id="scopeSelect">
+            <option value="all">全部</option>
+            <option value="team">团队</option>
+            <option value="project">项目</option>
+          </select>
+        </label>
+        <label>
+          团队
+          <select id="teamSelect"></select>
+        </label>
+        <label>
+          项目
+          <select id="projectSelect"></select>
+        </label>
+        <button id="exportPdf" class="btn ghost">导出 PDF（截图）</button>
+      </div>
+      <div class="control-row">
+        <label class="full">
+          仓库路径（可输入临时仓库，不写入配置，逗号分隔）
+          <input id="repoPathInput" type="text" placeholder="/path/to/repo1, /path/to/repo2" />
+        </label>
+      </div>
+      <div id="warnings" class="warnings"></div>
+    </section>
+
+    <section class="summary">
+      <div class="card">
+        <div class="label">提交总数</div>
+        <div id="totalCommits" class="value">0</div>
+      </div>
+      <div class="card">
+        <div class="label">AI 提交数</div>
+        <div id="aiCommits" class="value">0</div>
+      </div>
+      <div class="card">
+        <div class="label">AI 提交占比</div>
+        <div id="aiRatio" class="value">0%</div>
+      </div>
+      <div class="card">
+        <div class="label">时间范围</div>
+        <div id="rangeInfo" class="value small">-</div>
+      </div>
+      <div class="card">
+        <div class="label">平均深度分数</div>
+        <div id="avgDepth" class="value">-</div>
+      </div>
+      <div class="card">
+        <div class="label">技能次数</div>
+        <div id="featureSkills" class="value">0</div>
+      </div>
+      <div class="card">
+        <div class="label">流程次数</div>
+        <div id="featureWorkflow" class="value">0</div>
+      </div>
+      <div class="card">
+        <div class="label">提示次数</div>
+        <div id="featurePrompts" class="value">0</div>
+      </div>
+      <div class="card">
+        <div class="label">上下文次数</div>
+        <div id="featureContext" class="value">0</div>
+      </div>
+    </section>
+
+    <section class="charts">
+      <div class="chart-card">
+        <h2>人员 AI 提交占比</h2>
+        <canvas id="ratioChart"></canvas>
+      </div>
+    </section>
+
+    <section class="table-section">
+      <h2>人员明细</h2>
+      <div class="table-wrap">
+        <table id="peopleTable">
+          <thead>
+            <tr>
+              <th>人员</th>
+              <th>邮箱</th>
+              <th>提交总数</th>
+              <th>AI 提交数</th>
+              <th>AI 提交占比</th>
+              <th>平均深度</th>
+              <th>技能</th>
+              <th>流程</th>
+              <th>提示</th>
+              <th>上下文</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

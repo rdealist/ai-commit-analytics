@@ -1,0 +1,36 @@
+{
+  "defaultRangeDays": 30,
+  "repos": [
+    {
+      "name": "myskills",
+      "path": "/Users/wushihong/dev/myskills"
+    },
+    {
+      "name": "repo2",
+      "path": "/path/to/repo2"
+    }
+  ],
+  "teams": [
+    {
+      "name": "core",
+      "repos": ["myskills", "/path/to/repo2"]
+    }
+  ],
+  "people": {
+    "groupBy": "email",
+    "aliases": [
+      {
+        "canonicalName": "Alice",
+        "canonicalEmail": "alice@example.com",
+        "matchEmail": ["alice@example.com", "a.li@company.com"],
+        "matchName": ["Alice Li", "A. Li"]
+      }
+    ]
+  },
+  "rules": {
+    "treatAiTypeAsAI": true
+  },
+  "server": {
+    "port": 4177
+  }
+}
